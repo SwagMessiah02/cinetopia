@@ -1,4 +1,6 @@
 package com.api.cinetopia.dtos;
 
-public class FilmDTO {
-}
+import java.util.Set;
+
+public record FilmDTO (String title, String original_title, Long duration_minutes,
+                       String debut_date, String description, String cover, Set<String> categories){}
