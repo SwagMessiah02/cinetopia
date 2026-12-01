@@ -41,6 +41,12 @@ public class Film {
             inverseJoinColumns = @JoinColumn(name = "director_id"))
     @Column
     private Set<Director> directors;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "tb_film_cinema",
+            joinColumns = @JoinColumn(name = "film_id"),
+            inverseJoinColumns = @JoinColumn(name = "cinema_id"))
+    @Column
+    private Set<Cinema> cinemas;
 
     public Film() {}
 
@@ -122,5 +128,13 @@ public class Film {
 
     public void setDirectors(Set<Director> directors) {
         this.directors = directors;
+    }
+
+    public Set<Cinema> getCinemas() {
+        return cinemas;
+    }
+
+    public void setCinemas(Set<Cinema> cinemas) {
+        this.cinemas = cinemas;
     }
 }
