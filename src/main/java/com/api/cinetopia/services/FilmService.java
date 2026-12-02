@@ -7,6 +7,7 @@ import com.api.cinetopia.repository.FilmRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,7 +32,10 @@ public class FilmService {
                     f.getDebut_date().toString().split(" ")[0],
                     f.getDescription(),
                     f.getCover(),
-                    f.getCategories().stream().map(Category::getName).collect(Collectors.toSet())
+                    f.getCategories().stream().map(Category::getName).collect(Collectors.toSet()),
+                    Collections.emptySet(),
+                    Collections.emptySet(),
+                    Collections.emptySet()
             ));
         }
 
