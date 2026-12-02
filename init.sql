@@ -5,7 +5,8 @@ CREATE TABLE FILM (
     duration_minutes INTEGER NOT NULL CHECK (duration_minutes > 0),
     debut_date DATE,
     description VARCHAR(500),
-    cover VARCHAR(100)
+    cover VARCHAR(100),
+    currently_showing boolean
 );
 
 CREATE TABLE CATEGORY (
