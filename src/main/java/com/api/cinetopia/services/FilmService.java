@@ -32,6 +32,7 @@ public class FilmService {
                     f.getDebut_date().toString().split(" ")[0],
                     f.getDescription(),
                     f.getCover(),
+                    f.getCurrently_showing() != null ? true : false,
                     f.getCategories().stream().map(Category::getName).collect(Collectors.toSet()),
                     Collections.emptySet(),
                     Collections.emptySet(),
