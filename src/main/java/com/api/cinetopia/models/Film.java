@@ -23,6 +23,8 @@ public class Film {
     private String description;
     @Column
     private String cover;
+    @Column
+    private Boolean currently_showing;
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name="tb_film_category",
                 joinColumns = @JoinColumn(name = "film_id"),
@@ -136,5 +138,13 @@ public class Film {
 
     public void setCinemas(Set<Cinema> cinemas) {
         this.cinemas = cinemas;
+    }
+
+    public Boolean getCurrently_showing() {
+        return currently_showing;
+    }
+
+    public void setCurrently_showing(Boolean currently_showing) {
+        this.currently_showing = currently_showing;
     }
 }
