@@ -6,7 +6,6 @@ import com.api.cinetopia.models.Film;
 import com.api.cinetopia.repository.FilmRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,10 +21,8 @@ public class FilmService {
     @Transactional
     public List<FilmDTO> getFilmsByLocation(String location) {
         List<Film> films = this.filmRepository.findFilmByLocation(location);
-        List<FilmDTO> filmsdto = new ArrayList<>();
 
-        for(Film f : films) {
-            filmsdto.add(new FilmDTO(
+        return films.stream().map(f -> new FilmDTO(
                     f.getTitle(),
                     f.getOriginal_title(),
                     f.getDuration_minutes(),
@@ -37,9 +34,6 @@ public class FilmService {
                     Collections.emptySet(),
                     Collections.emptySet(),
                     Collections.emptySet()
-            ));
-        }
-
-        return filmsdto;
+        )).toList();
     }
 }
