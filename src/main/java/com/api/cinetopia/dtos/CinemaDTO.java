@@ -1,4 +1,3 @@
 package com.api.cinetopia.dtos;
 
-public class CinemaDTO {
-}
+public record CinemaDTO (String name, String address, String logo){}
