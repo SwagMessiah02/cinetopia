@@ -17,10 +17,12 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 12345
-      POSTGRES_DB: cinetopia_db
+      POSTGRES_DB: cinetopia_test
     ports:
       - "5434:5432"
     volumes:
+      - ./mock.sql:/mock.sql
+      - ./init.sql:/init.sql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready" ]
