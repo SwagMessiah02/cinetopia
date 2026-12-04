@@ -1,18 +1,5 @@
--- =====================================================================
--- Script de carga de dados (PostgreSQL)
--- 15 filmes + dados para todas as tabelas do esquema.
---
--- As colunas de ID são GENERATED ALWAYS, então nenhum ID é informado
--- manualmente. Os relacionamentos são resolvidos por chaves naturais
--- (original_title, name, street + street_number etc.).
--- Cinemas e endereços são FICTÍCIOS.
--- =====================================================================
-
 BEGIN;
 
--- ---------------------------------------------------------------------
--- 1) CATEGORY
--- ---------------------------------------------------------------------
 INSERT INTO CATEGORY (name) VALUES
                                 ('Ação'),
                                 ('Animação'),
@@ -35,7 +22,7 @@ INSERT INTO CINE_ADDRESS (street, street_number, neighborhood, city, state) VALU
                                                                                 ('Rua da Aurora',       '410', 'Boa Vista',  'Recife',         'PE');
 
 -- ---------------------------------------------------------------------
--- 3) CINEMA (address_id resolvido por rua + número)
+-- 3) CINEMA
 -- ---------------------------------------------------------------------
 INSERT INTO CINEMA (name, address_id, logo)
 SELECT v.name, a.address_id, v.logo
@@ -50,7 +37,7 @@ FROM (VALUES
                   AND a.street_number = v.street_number;
 
 -- ---------------------------------------------------------------------
--- 4) ROOM (o nome é único globalmente, por isso inclui o cinema)
+-- 4) ROOM
 -- ---------------------------------------------------------------------
 INSERT INTO ROOM (name) VALUES
                             ('Sala Aurora 1'),
@@ -65,7 +52,7 @@ INSERT INTO ROOM (name) VALUES
                             ('Sala Recife 2');
 
 -- ---------------------------------------------------------------------
--- 5) FILM (15 filmes)
+-- 5) FILM
 -- ---------------------------------------------------------------------
 INSERT INTO FILM (title, original_title, duration_minutes, debut_date, description, cover, currently_showing) VALUES
                                                                                                                   ('Um Sonho de Liberdade',
@@ -344,7 +331,7 @@ FROM (VALUES
          JOIN DIRECTOR d ON d.name = v.director_name;
 
 -- ---------------------------------------------------------------------
--- 11) TB_FILM_CINEMA (filmes em cartaz em cada cinema)
+-- 11) TB_FILM_CINEMA
 -- ---------------------------------------------------------------------
 INSERT INTO TB_FILM_CINEMA (film_id, cinema_id)
 SELECT f.film_id, c.cine_id
@@ -380,7 +367,7 @@ FROM (VALUES
          JOIN CINEMA c ON c.name = v.cinema_name;
 
 -- ---------------------------------------------------------------------
--- 12) SESSION (sessões de 04/12/2026 a 06/12/2026)
+-- 12) SESSION
 -- ---------------------------------------------------------------------
 INSERT INTO SESSION (session_date, session_time, session_tag, room_id, tb_film_cinema_id)
 SELECT v.session_date, v.session_time, v.session_tag, r.room_id, fc.tb_film_cinema_id
@@ -428,12 +415,6 @@ FROM (VALUES
 
 COMMIT;
 
--- ---------------------------------------------------------------------
--- Conferência: quantidade de linhas por tabela
--- Esperado: FILM 15 | CATEGORY 10 | CINE_ADDRESS 4 | CINEMA 4 | ACTOR 32
---           DIRECTOR 14 | ROOM 10 | TB_FILM_CATEGORY 35 | TB_FILM_ACTOR 35
---           TB_FILM_DIRECTOR 16 | TB_FILM_CINEMA 22 | SESSION 26
--- ---------------------------------------------------------------------
 SELECT 'FILM' AS tabela, COUNT(*) AS total FROM FILM
 UNION ALL SELECT 'CATEGORY',         COUNT(*) FROM CATEGORY
 UNION ALL SELECT 'CINE_ADDRESS',     COUNT(*) FROM CINE_ADDRESS

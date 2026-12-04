@@ -1,10 +1,7 @@
--- Adiciona cinema_id à tabela ROOM sem apagar dados.
--- Tudo roda em uma transação: se algo falhar, nada é alterado.
 BEGIN;
 
 ALTER TABLE room ADD COLUMN IF NOT EXISTS cinema_id INTEGER;
 
--- Preenche o cinema das salas cujas sessões são todas do mesmo cinema
 UPDATE room r
 SET cinema_id = x.cinema_id
     FROM (
@@ -17,10 +14,6 @@ SET cinema_id = x.cinema_id
 WHERE r.room_id = x.room_id
   AND r.cinema_id IS NULL;
 
--- Salas sem sessão precisam ser preenchidas à mão (ajuste e descomente):
--- UPDATE room SET cinema_id = 1 WHERE room_id = 1;
-
--- Interrompe se sobrar sala sem cinema ou sessão com sala de outro cinema
 DO $$
 DECLARE
 pendentes TEXT;
@@ -52,7 +45,6 @@ ALTER TABLE room DROP CONSTRAINT IF EXISTS room_cinema_id_fkey;
 ALTER TABLE room ADD CONSTRAINT room_cinema_id_fkey
     FOREIGN KEY (cinema_id) REFERENCES cinema (cine_id) ON DELETE CASCADE;
 
--- O nome deixa de ser único no sistema e passa a ser único por cinema
 ALTER TABLE room DROP CONSTRAINT IF EXISTS room_name_key;
 ALTER TABLE room DROP CONSTRAINT IF EXISTS room_cinema_id_name_key;
 ALTER TABLE room ADD CONSTRAINT room_cinema_id_name_key UNIQUE (cinema_id, name);
