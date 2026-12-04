@@ -17,10 +17,10 @@ public class CinemaService {
 
     @Transactional
     public List<CinemaDTO> getCinemaByLocation(String location) {
-        List<Cinema> cinemas = this.cinemaRepository.findCinemaByLocation(location);
-
-        return cinemas.stream().map(c -> new CinemaDTO(c.getName(),
-                c.getAddress_id().getStreet() + ", "
+        return this.cinemaRepository.findCinemaByLocation(location).stream().map(c ->
+                new CinemaDTO(
+                        c.getName(),
+                        c.getAddress_id().getStreet() + ", "
                         + c.getAddress_id().getStreet_number() + " - "
                         + c.getAddress_id().getNeighborhood()
                         + ", " + c.getAddress_id().getCity(),

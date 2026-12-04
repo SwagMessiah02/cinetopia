@@ -20,9 +20,8 @@ public class FilmService {
 
     @Transactional
     public List<FilmDTO> getFilmsByLocation(String location) {
-        List<Film> films = this.filmRepository.findFilmByLocation(location);
-
-        return films.stream().map(f -> new FilmDTO(
+        return this.filmRepository.findFilmByLocation(location).stream().map(f ->
+                new FilmDTO(
                     f.getTitle(),
                     f.getOriginal_title(),
                     f.getDuration_minutes(),
