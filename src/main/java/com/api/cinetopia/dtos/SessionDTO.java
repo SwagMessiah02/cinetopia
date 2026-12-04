@@ -1,4 +1,3 @@
 package com.api.cinetopia.dtos;
 
-public class SessionDTO {
-}
+public record SessionDTO (String date, String time, String room, String tag) {}
