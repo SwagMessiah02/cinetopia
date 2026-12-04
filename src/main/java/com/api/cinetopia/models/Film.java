@@ -43,12 +43,8 @@ public class Film {
             inverseJoinColumns = @JoinColumn(name = "director_id"))
     @Column
     private Set<Director> directors;
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "tb_film_cinema",
-            joinColumns = @JoinColumn(name = "film_id"),
-            inverseJoinColumns = @JoinColumn(name = "cinema_id"))
-    @Column
-    private Set<Cinema> cinemas;
+    @OneToMany(mappedBy = "film")
+    private Set<FilmCinema> filmCinemas;
 
     public Film() {}
 
@@ -132,12 +128,12 @@ public class Film {
         this.directors = directors;
     }
 
-    public Set<Cinema> getCinemas() {
-        return cinemas;
+    public Set<FilmCinema> getFilmCinemas() {
+        return filmCinemas;
     }
 
-    public void setCinemas(Set<Cinema> cinemas) {
-        this.cinemas = cinemas;
+    public void setFilmCinemas(Set<FilmCinema> filmCinemas) {
+        this.filmCinemas = filmCinemas;
     }
 
     public Boolean getCurrently_showing() {
