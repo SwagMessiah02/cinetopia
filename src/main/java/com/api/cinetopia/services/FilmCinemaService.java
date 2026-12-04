@@ -25,7 +25,8 @@ public class FilmCinemaService {
                                 s.getSessionDate().toString(),
                                 s.getSessionTime().toString(),
                                 s.getRoom().getName(),
-                                s.getTags()
+                                s.getTags(),
+                                s.getFilmCinema().getCinema().getName()
                         )).toList();
     }
 }
