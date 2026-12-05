@@ -2,21 +2,17 @@ package com.api.cinetopia;
 
 import com.api.cinetopia.controllers.SessionController;
 import com.api.cinetopia.dtos.SessionDTO;
-import com.api.cinetopia.models.FilmCinema;
 import com.api.cinetopia.services.FilmCinemaService;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.List;
-
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-;
+import static org.mockito.Mockito.*;
+import org.junit.jupiter.api.Test;
+import java.util.List;
 
 @WebMvcTest(SessionController.class)
 public class SessionControllerTest {
@@ -26,7 +22,7 @@ public class SessionControllerTest {
     @MockitoBean
     private FilmCinemaService filmCinemaService;
 
-    private SessionDTO sessionDTO = new SessionDTO("2026-12-06", "17:00", "Sala Aurora 1",
+    private final SessionDTO sessionDTO = new SessionDTO("2026-12-06", "17:00", "Sala Aurora 1",
             "Legendado 2D", "Cine Aurora");
 
     @Test
