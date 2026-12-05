@@ -9,16 +9,14 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 @WebMvcTest(FilmController.class)
 public class FilmControllerTest {
@@ -53,6 +51,6 @@ public class FilmControllerTest {
                         jsonPath("$[0].cinemas").value(new ArrayList<>(0))
                 );
 
-        verify(filmService).getFilmsByLocation("Recife");
+        verify(filmService, times(1)).getFilmsByLocation("Recife");
     }
 }
