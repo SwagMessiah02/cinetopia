@@ -9,12 +9,10 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.List;
-
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.mockito.Mockito.*;
+import java.util.List;
 
 @WebMvcTest(CinemaController.class)
 public class CinemaControllerTest {
@@ -39,6 +37,6 @@ public class CinemaControllerTest {
                     jsonPath("$[0].address").value("Rua da Aurora, 410 - Boa Vista, Recife"),
                     jsonPath("$[0].logo").value("logos/cine-recife.png"));
 
-        verify(cinemaService).getCinemaByLocation("Recife");
+        verify(cinemaService, times(1)).getCinemaByLocation("Recife");
     }
 }
