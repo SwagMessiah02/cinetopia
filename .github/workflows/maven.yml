@@ -27,7 +27,7 @@ jobs:
       - run: mvn -B verify
 
   docker:
-    needs: test   # só roda se os testes passarem
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
