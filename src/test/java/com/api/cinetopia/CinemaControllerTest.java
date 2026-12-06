@@ -12,6 +12,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @WebMvcTest(CinemaController.class)
@@ -38,5 +40,19 @@ public class CinemaControllerTest {
                     jsonPath("$[0].logo").value("logos/cine-recife.png"));
 
         verify(cinemaService, times(1)).getCinemaByLocation("Recife");
+    }
+
+    @Test
+    public void getCinemasTestWithUnexistedCityParam() throws Exception {
+        when(cinemaService.getCinemaByLocation("")).thenReturn(new ArrayList<>(0));
+
+        mockMvc.perform(get("/api/cinemas").param("city", ""))
+                .andExpectAll(
+                        status().isNotFound(),
+                        content().contentType(MediaType.APPLICATION_JSON),
+                        jsonPath("$").isEmpty()
+                );
+
+        verify(cinemaService, times(1)).getCinemaByLocation("");
     }
 }

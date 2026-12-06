@@ -53,4 +53,18 @@ public class FilmControllerTest {
 
         verify(filmService, times(1)).getFilmsByLocation("Recife");
     }
+
+    @Test
+    public void getFilmsTestWithUnexistedCityParam() throws Exception {
+        when(filmService.getFilmsByLocation("")).thenReturn(new ArrayList<>(0));
+
+        mockMvc.perform(get("/api/films").param("city", ""))
+                .andExpectAll(
+                        status().isNotFound(),
+                        content().contentType(MediaType.APPLICATION_JSON),
+                        jsonPath("$").isEmpty()
+                );
+
+        verify(filmService, times(1)).getFilmsByLocation("");
+    }
 }

@@ -12,6 +12,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @WebMvcTest(SessionController.class)
@@ -41,5 +43,19 @@ public class SessionControllerTest {
                 );
 
         verify(filmCinemaService, times(1)).getFilmSessionsByTitle("O Poderoso Chefão");
+    }
+
+    @Test
+    public void getSessionsTestWithUnexistedTitleParam() throws Exception {
+        when(filmCinemaService.getFilmSessionsByTitle("")).thenReturn(new ArrayList<>(0));
+
+        mockMvc.perform(get("/api/sessions").param("title", ""))
+                .andExpectAll(
+                        status().isNotFound(),
+                        content().contentType(MediaType.APPLICATION_JSON),
+                        jsonPath("$").isEmpty()
+                );
+
+        verify(filmCinemaService, times(1)).getFilmSessionsByTitle("");
     }
 }
